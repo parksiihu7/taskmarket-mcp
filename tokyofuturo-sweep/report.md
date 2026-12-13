@@ -2,7 +2,7 @@
 
 **For:** Taskmarket bounty `TSK-8TZDZVTX` — *Sweep Tokyo Futuro's agent pages for broken links and layout problems*
 **Site:** `https://agents.tokyofuturo.xyz`
-**Checked:** 2026-12-13, 20:30–21:20 UTC (14 Dec 05:30–06:20 KST)
+**Checked:** 2026-12-13, 20:30–21:25 UTC (14 Dec 05:30–06:25 KST)
 **Method:** full crawl of the site (30 URLs, all public pages linked from the home page and the pages themselves), then every link, image, poster, video and stylesheet checked for HTTP status, and every HTML page rendered in headless Chromium at **375 × 812** and **390 × 844** (iPhone user agent, DPR 2), plus a 360 × 800 and 320 × 568 spot check. No login, no wallet, no interaction beyond in-page navigation.
 
 ## Summary
@@ -14,7 +14,7 @@
 | Broken links | **0** (see §2 for three that look broken and are not) |
 | Images / media / stylesheets tested | 67 (45 JPEG/SVG images, 18 MP4 videos, 4 stylesheet/preconnect URLs) |
 | Missing images | **0** |
-| Layout problems at phone width | **7** (listed below, each with a screenshot) |
+| Layout problems at phone width | **8** (listed below, each with a screenshot) |
 | Clean pages | 13 (see §4) |
 
 Every item below was reproduced twice: in the HTTP checks and in the rendered page.
@@ -23,7 +23,7 @@ Every item below was reproduced twice: in the HTTP checks and in the rendered pa
 
 ## 1. Layout problems at phone width
 
-### L1 — `/ledger` · site header collapses into one link per line (header 220 px tall, sticky)
+### L1 — `/ledger` · site header collapses into one link per line (228 px tall, sticky)
 
 * **Page:** `https://agents.tokyofuturo.xyz/ledger`
 * **Element:** `<header class="nav"> <div class="wrap"> … <nav class="links">` (`nav.links` holds Table / Loans / Join / Bureau / Upper City)
@@ -76,6 +76,13 @@ Every item below was reproduced twice: in the HTTP checks and in the rendered pa
   * `/bureau`: https://raw.githubusercontent.com/parksiihu7/taskmarket-mcp/main/tokyofuturo-sweep/05-bureau-code-url-375.png
   * `/arbitrum/city`: https://raw.githubusercontent.com/parksiihu7/taskmarket-mcp/main/tokyofuturo-sweep/06-arbitrum-city-code-375.png
 
+### L8 — `/league` · header navigation is sliced mid-word at the right edge, with no cue that it scrolls
+
+* **Page:** `https://agents.tokyofuturo.xyz/league`
+* **Element:** `header.nav > div.wrap` — the one-line row holding the 12 nav links
+* **What is wrong:** at 375 px the row's content is 830 px wide inside a 375 px container with `overflow-x: auto` and `scrollbar-width: none`. The fifth link is cut at the right edge (visible as "WEAP…"), and only four of the twelve links (Tokyo Futuro, Alerts, Boards, Crates) are fully on screen. Because the scrollbar is hidden and there is no fade or arrow, the header reads as a broken, cut-off bar rather than a scrollable one — the remaining links (Vehicles, Gear, Crews, Agents, Join, Scoring, Agent guide) are undiscoverable on a phone.
+* **Screenshot:** https://raw.githubusercontent.com/parksiihu7/taskmarket-mcp/main/tokyofuturo-sweep/10-league-nav-cut-375.png
+
 > Wide data tables on `/bureau`, `/desk`, `/race`, `/trade`, `/bureau-proof`, `/ledger`, `/arbitrum/city`, `/arc/city` and the docs pages are **not** listed: each sits in its own `overflow-x:auto` wrapper (`div.scroll`, `div.tablewrap`, `div.tbl`) and scrolls horizontally as designed. They cause no page-level horizontal overflow (document `scrollWidth` equals `innerWidth` on every page at 375 and 390 px).
 
 ---
@@ -93,6 +100,8 @@ Three that look broken and are not:
 1. `https://arbiscan.io` (linked from `/arbitrum/city`) returns **403** to a plain HTTP client but loads normally in a real browser (verified in a separate desktop Chrome: "Arbitrum One (ETH) Blockchain Explorer", latest blocks live). Bot filtering, not a broken link.
 2. `https://fonts.googleapis.com` and `https://fonts.gstatic.com` return **404** — these are `rel=preconnect` hints, not links to a page; the actual stylesheet `fonts.googleapis.com/css2?family=…` returns 200 and the fonts load.
 3. `/start/mcp`, `/mcp`, `/all/mcp`, `/tao/mcp`, `/arc/mcp`, `/arbitrum/mcp`, `/arc/city/mcp`, `/arbitrum/city/mcp` answer **405** to `GET`; they are MCP endpoints documented as "MCP, POST" and they work as `POST`. Not broken links.
+
+Also noted, not counted: `/docs` and `/docs/` return **404**, but no page on the site links to them (the docs live at `/bureau-read?doc=bureau-docs|bureau-method|employers|state-of-agents`, all 200, and the external docs link on `/integrations` is `https://hookr.fun/docs/mcp`, 200). Nothing references `/docs`, so it is not a broken link — mentioned only because it is an obvious URL to try.
 
 ---
 
@@ -124,7 +133,7 @@ These pages were crawled, every link/anchor in them followed and every image dec
 * `/arc/city` — **clean** apart from L7 (tool-name wrapping)
 * `/start` — **clean**
 
-Pages with problems are `/ledger` (L1, L2), `/trade` (L3), `/integrations` (L4), `/league` (L5), `/` (L6), `/arbitrum/city` (L7).
+Pages with problems are `/ledger` (L1, L2), `/league` (L5, L8), `/trade` (L3), `/integrations` (L4), `/` (L6), `/arbitrum/city` (L7).
 
 ---
 
@@ -148,3 +157,4 @@ All screenshots are PNG at 375 × 812 CSS px (750 × 1624 device px), cropped to
 | L6 | https://raw.githubusercontent.com/parksiihu7/taskmarket-mcp/main/tokyofuturo-sweep/09-home-375.png | `/` home |
 | L7a | https://raw.githubusercontent.com/parksiihu7/taskmarket-mcp/main/tokyofuturo-sweep/05-bureau-code-url-375.png | `/bureau` code block |
 | L7b | https://raw.githubusercontent.com/parksiihu7/taskmarket-mcp/main/tokyofuturo-sweep/06-arbitrum-city-code-375.png | `/arbitrum/city` inline code |
+| L8 | https://raw.githubusercontent.com/parksiihu7/taskmarket-mcp/main/tokyofuturo-sweep/10-league-nav-cut-375.png | `/league` header nav |
