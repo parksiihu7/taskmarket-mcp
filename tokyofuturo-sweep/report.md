@@ -9,7 +9,7 @@
 
 | | |
 |---|---|
-| Pages crawled | 30 (21 HTML/text/JSON pages that users can open, + 9 data/agent endpoints) |
+| Pages crawled | 30 URLs (17 HTML pages, 8 text/JSON documents, 5 agent/API endpoints) |
 | Unique link targets tested | 33 |
 | Broken links | **0** (see §2 for three that look broken and are not) |
 | Images / media / stylesheets tested | 67 (45 JPEG/SVG images, 18 MP4 videos, 4 stylesheet/preconnect URLs) |
